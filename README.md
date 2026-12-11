@@ -1,6 +1,6 @@
 # ComicGen (Text-to-Comic Generator)
 
-ComicGen is a web application that turns written stories and character descriptions into multi-panel visual comics, backed by a FastAPI + MongoDB server for user accounts, session persistence, and comic generation history.
+AI-powered Text-to-Comic Generator that turns written stories and character descriptions into multi-panel illustrated comic panels using Stable Diffusion, FastAPI, MongoDB, and JavaScript, with captions, PNG export, and text-to-speech narration.
 
 ## Features
 
@@ -36,8 +36,8 @@ jmcomics/
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
-   cd jmcomics
+   git clone https://github.com/jm2468/Comicgen.git
+   cd Comicgen
    ```
 
 2. **Create and activate a virtual environment**
