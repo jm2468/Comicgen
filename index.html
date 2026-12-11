@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Comic Generator</title>
+    <!-- Google Fonts for Comic Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-brand">Comic<span class="highlight">Gen</span></a>
+        <div class="nav-links">
+            <a href="index.html" class="btn-nav" style="background:var(--primary); color:var(--text-main);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="history.html" class="btn-nav">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>History</span>
+            </a>
+            <a href="about.html" class="btn-nav">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>About</span>
+            </a>
+            <a href="account.html" class="btn-nav">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Account</span>
+            </a>
+        </div>
+    </nav>
+    <div class="page-container">
+        <!-- Header Section -->
+        <header class="main-header">
+            <h1 class="logo">Comic<span class="highlight">Gen</span></h1>
+            <p class="subtitle">Turn your text into a visual masterpiece!</p>
+        </header>
+
+        <main class="main-content" style="grid-template-columns: 1fr; max-width: 800px; margin: 0 auto;">
+            <!-- Left Column: Form Controls -->
+            <section class="controls-section card">
+                <form id="comicForm">
+                    <!-- 1. Story Input Section -->
+                    <div class="form-group">
+                        <label for="storyInput">1. Write Your Story</label>
+                        <textarea id="storyInput" name="story"
+                            placeholder="A superhero saves the city from a bank robbery..." maxlength="2000"
+                            required></textarea>
+                        <div class="char-counter"><span id="charCount">0</span> / 2000</div>
+                    </div>
+
+                    <!-- 2. Character Creator Section -->
+                    <div class="form-group character-creator">
+                        <label>2. Characters</label>
+                        <p class="help-text">Build your cast of heroes and villains.</p>
+
+                        <!-- List of Added Characters -->
+                        <div id="characterList" class="character-list">
+                            <!-- Character cards injected here -->
+                        </div>
+
+                        <div class="character-subform card-inner">
+                            <div class="input-row">
+                                <input type="text" id="charName" placeholder="Name (e.g. Shadow Man)">
+                                <select id="charRole">
+                                    <option value="Hero">Hero</option>
+                                    <option value="Villain">Villain</option>
+                                    <option value="Side Character">Side Character</option>
+                                </select>
+                            </div>
+                            <input type="text" id="charDescription"
+                                placeholder="Description (e.g. muscular hero, red suit...)">
+                            <button type="button" id="addCharacterBtn" class="btn btn-secondary">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                Add Character
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Comic Settings -->
+                    <div class="form-group settings-section">
+                        <label>3. Comic Settings</label>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="panelCount">Panels</label>
+                                <select id="panelCount" name="panels">
+                                    <option value="1">1 Panel</option>
+                                    <option value="2">2 Panels</option>
+                                    <option value="3">3 Panels</option>
+                                    <option value="4">4 Panels</option>
+                                    <option value="5">5 Panels</option>
+                                    <option value="6" selected>6 Panels</option>
+                                    <option value="7">7 Panels</option>
+                                    <option value="8">8 Panels</option>
+                                    <option value="9">9 Panels</option>
+                                    <option value="10">10 Panels</option>
+                                    <option value="11">11 Panels</option>
+                                    <option value="12">12 Panels</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="artStyle">Art Style</label>
+                                <select id="artStyle" name="style">
+                                    <option value="Comic Book">Comic Book</option>
+                                    <option value="Manga">Manga</option>
+                                    <option value="Cartoon">Cartoon</option>
+                                    <option value="Realistic">Realistic</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 4. Generate Button -->
+                    <div class="form-actions" style="display: flex; gap: 1rem; align-items: center;">
+                        <button type="submit" id="generateBtn" class="btn btn-primary btn-large" style="flex: 1;">
+                            <span class="btn-text">Generate Comic!</span>
+                        </button>
+                        <button type="button" id="refreshBtn" class="btn btn-secondary" style="margin-top: 0; padding: 0; display: flex; justify-content: center; align-items: center; width: 65px; height: 65px; border-radius: 50%; flex-shrink: 0;" title="Clear form & start new comic">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <polyline points="1 20 1 14 7 14"></polyline>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </main>
+        
+        <!-- 5. Comic Output Section (Moved Below Main) -->
+        <section class="output-section card" style="margin-top: 2rem;">
+            <div class="output-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>Your Comic</h2>
+                <div style="display: flex; gap: 10px;">
+                    <button id="playAllBtn" class="btn btn-secondary hidden" style="width: auto; margin-top: 0;">
+                        🔊 Play All Audio
+                    </button>
+                    <button id="downloadBtn" class="btn btn-secondary hidden" style="width: auto; margin-top: 0;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 5px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download
+                    </button>
+                </div>
+            </div>
+
+            <div id="outputContainer" class="output-container empty">
+                <!-- Default State -->
+                <div class="empty-state" id="emptyState">
+                    <div class="comic-burst-icon">POW!</div>
+                    <p>Fill out the details above and hit generate to see your comic here.</p>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state hidden" id="loadingState">
+                    <div class="loader">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <p class="loading-text">Drawing panels...</p>
+                </div>
+
+                <!-- Generated Comic Grid -->
+                <div class="comic-grid hidden" id="comicGrid">
+                    <!-- Comic panel images will be injected here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

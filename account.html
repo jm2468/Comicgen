@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - ComicGen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-brand">Comic<span class="highlight">Gen</span></a>
+        <div class="nav-links">
+            <a href="index.html" class="btn-nav">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="history.html" class="btn-nav">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>History</span>
+            </a>
+            <a href="about.html" class="btn-nav">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>About</span>
+            </a>
+            <a href="account.html" class="btn-nav" style="background:var(--primary); color:var(--text-main);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Account</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="page-container account-container">
+        <main class="card account-card">
+            <div class="account-header-wrapper">
+                <div class="account-avatar-wrapper" id="avatarWrapper" title="Change Profile Picture">
+                    <div class="account-avatar" id="accountAvatar">?</div>
+                    <div class="avatar-upload-overlay">Upload Image</div>
+                    <input type="file" id="avatarUpload" accept="image/*" class="hidden">
+                </div>
+                <h1 class="account-name" id="accountName">Loading...</h1>
+                <p class="account-email" id="accountEmail">loading...</p>
+            </div>
+
+            <div class="account-stats" id="accountStats">
+                <div class="stat-item">
+                    <span class="stat-value" id="statJoined">-</span>
+                    <span class="stat-label">Joined</span>
+                </div>
+
+                <div class="stat-item">
+                    <span class="stat-value" id="statType">Hero</span>
+                    <span class="stat-label">Tier</span>
+                </div>
+            </div>
+
+            <!-- Read Only Profile Details -->
+            <div class="account-details card-inner" id="profileView">
+                <div class="detail-row">
+                    <span class="detail-label">Full Name</span>
+                    <span class="detail-value" id="displayFullName">Loading...</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Bio</span>
+                    <span class="detail-value" id="displayBio">Loading...</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Favorite Genre</span>
+                    <span class="detail-value" id="displayGenre">Superhero</span>
+                </div>
+            </div>
+
+            <!-- Edit Profile Form -->
+            <form class="account-details card-inner hidden" id="profileEditForm">
+                <div class="form-group" style="margin-bottom: 1rem; text-align: left;">
+                    <label for="editFullName" style="font-size: 1.2rem;">Full Name</label>
+                    <input type="text" id="editFullName" placeholder="Clark Kent">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem; text-align: left;">
+                    <label for="editEmail" style="font-size: 1.2rem;">Email</label>
+                    <input type="email" id="editEmail" placeholder="hero@example.com">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem; text-align: left;">
+                    <label for="editBio" style="font-size: 1.2rem;">Bio</label>
+                    <textarea id="editBio" rows="3" style="min-height: 80px;" placeholder="Tell us about your superhero persona..."></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem; text-align: left;">
+                    <label for="editGenre" style="font-size: 1.2rem;">Favorite Genre</label>
+                    <select id="editGenre">
+                        <option value="Superhero">Superhero</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Horror">Horror</option>
+                        <option value="Slice of Life">Slice of Life</option>
+                    </select>
+                </div>
+            </form>
+
+            <div style="display:flex; flex-direction:column; gap:1rem; max-width:300px; margin:2rem auto 0;">
+                <button type="button" id="editProfileBtn" class="btn btn-primary" style="background:var(--accent);">Edit Profile</button>
+                <div id="editActions" class="hidden" style="display: flex; gap: 0.5rem; flex-direction: column;">
+                     <button type="button" id="saveProfileBtn" class="btn btn-primary">Save Changes</button>
+                     <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="margin-top: 0;">Cancel</button>
+                </div>
+                
+                <a href="history.html" class="btn btn-secondary" style="margin-top:0.5rem;">View Private History</a>
+                <button type="button" id="logoutBtn" class="btn btn-primary" style="background:var(--secondary); font-size: 1.2rem; padding: 0.8rem;">Log Out</button>
+            </div>
+
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userJson = sessionStorage.getItem('comicGenUser');
+            if (!userJson) {
+                // If not logged in, redirect to login
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // In app.js, we save the username directly as a string, not as a JSON object
+            const username = userJson; 
+            
+            document.getElementById('accountName').textContent = username || 'Hero';
+            const firstLetter = (username || 'H').charAt(0).toUpperCase();
+            
+            let currentUserProfile = {};
+
+            // Load Extra Profile Details & Comics
+            const loadAccountData = async () => {
+                try {
+                    const res = await fetch(`http://127.0.0.1:8000/api/account/${username}`);
+                    const json = await res.json();
+                    
+                    if(!json.error) {
+                        currentUserProfile = json;
+                        
+                        // Update Header
+                        document.getElementById('accountName').textContent = json.username;
+                        document.getElementById('accountEmail').textContent = json.email || '';
+                        
+                        // Update Avatar
+                        const avatarEl = document.getElementById('accountAvatar');
+                        if (json.profile_picture) {
+                            avatarEl.style.backgroundImage = `url(${json.profile_picture})`;
+                            avatarEl.textContent = '';
+                        } else {
+                            avatarEl.textContent = firstLetter;
+                            avatarEl.style.backgroundImage = 'none';
+                        }
+                        
+                        // Update Stats
+                        document.getElementById('statJoined').textContent = json.joined_date || 'Feb 2026';
+
+                        document.getElementById('statType').textContent = json.account_type || 'Hero';
+                        
+                        // Update View Fields
+                        document.getElementById('displayFullName').textContent = json.full_name || 'Not provided';
+                        document.getElementById('displayBio').textContent = json.bio || 'Saving the world, one comic at a time.';
+                        document.getElementById('displayGenre').textContent = json.favorite_genre || 'Superhero';
+
+                        // Pre-fill edit form
+                        document.getElementById('editFullName').value = json.full_name || '';
+                        document.getElementById('editEmail').value = json.email || '';
+                        document.getElementById('editBio').value = json.bio || '';
+                        document.getElementById('editGenre').value = json.favorite_genre || 'Superhero';
+                    }
+                } catch(e) {
+                    console.error("Could not load account from DB", e);
+                }
+
+
+            };
+
+            // Initial Load
+            loadAccountData();
+
+            // Avatar Upload Logic
+            const avatarWrapper = document.getElementById('avatarWrapper');
+            const avatarUpload = document.getElementById('avatarUpload');
+            
+            avatarWrapper.addEventListener('click', () => avatarUpload.click());
+            
+            avatarUpload.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if(file) {
+                    const reader = new FileReader();
+                    reader.onload = async (event) => {
+                        const base64Img = event.target.result;
+                        
+                        // Optimistically set UI
+                        const avatarEl = document.getElementById('accountAvatar');
+                        avatarEl.style.backgroundImage = `url(${base64Img})`;
+                        avatarEl.textContent = '';
+
+                        // Send to server
+                        try {
+                            await fetch('http://127.0.0.1:8000/api/account/upload-profile-picture', {
+                                method: 'POST',
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                    username: username,
+                                    profile_picture: base64Img
+                                })
+                            });
+                        } catch(err) {
+                            console.error("Error uploading picture", err);
+                            alert("Failed to upload picture");
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Toggle Edit Mode Elements
+            const viewSection = document.getElementById('profileView');
+            const editSection = document.getElementById('profileEditForm');
+            const editBtn = document.getElementById('editProfileBtn');
+            const editActions = document.getElementById('editActions');
+            
+            editBtn.addEventListener('click', () => {
+                viewSection.classList.add('hidden');
+                editSection.classList.remove('hidden');
+                editBtn.classList.add('hidden');
+                editActions.classList.remove('hidden');
+            });
+
+            document.getElementById('cancelEditBtn').addEventListener('click', () => {
+                viewSection.classList.remove('hidden');
+                editSection.classList.add('hidden');
+                editBtn.classList.remove('hidden');
+                editActions.classList.add('hidden');
+                
+                // Reset form to last saved
+                document.getElementById('editFullName').value = currentUserProfile.full_name || '';
+                document.getElementById('editEmail').value = currentUserProfile.email || '';
+                document.getElementById('editBio').value = currentUserProfile.bio || '';
+                document.getElementById('editGenre').value = currentUserProfile.favorite_genre || 'Superhero';
+            });
+
+            document.getElementById('saveProfileBtn').addEventListener('click', async () => {
+                const newFull = document.getElementById('editFullName').value.trim();
+                const newEmail = document.getElementById('editEmail').value.trim();
+                const newBio = document.getElementById('editBio').value.trim();
+                const newGenre = document.getElementById('editGenre').value;
+                
+                const saveBtn = document.getElementById('saveProfileBtn');
+                saveBtn.disabled = true;
+                saveBtn.textContent = "Saving...";
+
+                try {
+                    await fetch('http://127.0.0.1:8000/api/account/update', {
+                        method: 'PUT',
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            username: username,
+                            full_name: newFull,
+                            email: newEmail,
+                            bio: newBio,
+                            favorite_genre: newGenre
+                        })
+                    });
+                    
+                    // Reload UI directly to ensure consistency
+                    await loadAccountData();
+                    
+                    // Return to view mode
+                    document.getElementById('cancelEditBtn').click();
+                } catch(e) {
+                    console.error(e);
+                    alert('Could not save profile.');
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = "Save Changes";
+                }
+            });
+            
+            // Secure Logout
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                if(confirm("Are you sure you want to log out?")) {
+                    sessionStorage.removeItem('comicGenUser');
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

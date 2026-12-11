@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - ComicGen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-brand">Comic<span class="highlight">Gen</span></a>
+        <div class="nav-links">
+            <a href="index.html" class="btn-nav">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Home</span>
+            </a>
+            <a href="history.html" class="btn-nav" style="background:var(--primary); color:var(--text-main);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>History</span>
+            </a>
+            <a href="about.html" class="btn-nav">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>About</span>
+            </a>
+            <a href="account.html" class="btn-nav">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Account</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="page-container history-container">
+        <header class="history-header" style="position: relative;">
+            <h1>Your Comic Journey</h1>
+            <p class="subtitle" style="font-size:1.2rem; font-weight:800; color:var(--card-bg); text-shadow:2px 2px 0 #000;">Past prompts and characters</p>
+            <button id="clearAllBtn" onclick="clearAllHistory()" class="btn btn-secondary hidden" style="position: absolute; right: 0; bottom: 0; width: auto; font-size: 1rem; padding: 0.5rem 1rem; border-color: var(--secondary); color: var(--secondary); margin-top: 0;">Clear All</button>
+        </header>
+
+        <main id="historyList">
+            <!-- Items injected by JS -->
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const historyListContainer = document.getElementById('historyList');
+
+            const renderHistory = async () => {
+                const user = sessionStorage.getItem('comicGenUser');
+                historyListContainer.innerHTML = ''; // Clear current
+                const clearAllBtn = document.getElementById('clearAllBtn');
+                
+                if (!user) {
+                    historyListContainer.innerHTML = `
+                        <div class="card" style="text-align:center; padding: 4rem 2rem;">
+                            <h2 style="font-size:2.5rem; margin-bottom:1rem; color:var(--text-main);">Not Logged In</h2>
+                            <p style="margin: 1rem 0 2rem; color: var(--text-muted); font-size:1.1rem; font-weight:600;">Please log in to view your comic history.</p>
+                            <a href="login.html" class="btn btn-primary" style="display:inline-flex; width:auto; padding: 1rem 2rem;">Log In</a>
+                        </div>
+                    `;
+                    if (clearAllBtn) clearAllBtn.classList.add('hidden');
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`http://127.0.0.1:8000/load-history/${user}`);
+                    const json = await response.json();
+                    const historyData = json.data || [];
+
+                    // Store it temporarily in window so delete/regenerate functions can access it without refetching immediately
+                    window.currentLoadedHistory = historyData;
+
+                    if (historyData.length === 0) {
+                        if (clearAllBtn) clearAllBtn.classList.add('hidden');
+                        historyListContainer.innerHTML = `
+                            <div class="card" style="text-align:center; padding: 4rem 2rem;">
+                                <h2 style="font-size:2.5rem; margin-bottom:1rem; color:var(--text-main);">No History Yet!</h2>
+                                <p style="margin: 1rem 0 2rem; color: var(--text-muted); font-size:1.1rem; font-weight:600;">Go back and create your first masterpiece.</p>
+                                <a href="index.html" class="btn btn-primary" style="display:inline-flex; width:auto; padding: 1rem 2rem;">Create Comic</a>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    if (clearAllBtn) clearAllBtn.classList.remove('hidden');
+
+                    historyData.forEach((item, index) => {
+                        const charsHtml = item.characters && item.characters.length > 0 
+                            ? item.characters.map(c => `<span class="history-char-pill">${c.name} (${c.role})</span>`).join('')
+                            : `<span style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">No characters added</span>`;
+
+                        const historyHtml = `
+                            <div class="history-item" style="position: relative; cursor: pointer; transition: transform 0.2s;" onclick="regenerateComic(${index})" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                                <button class="btn-remove-history" onclick="deleteHistoryItem(event, ${index})" title="Remove this comic" style="position: absolute; top: 1rem; right: 1rem; background: #ffeaec; color: var(--secondary); border: 2px solid var(--border-color); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-family: var(--font-body); font-weight: bold; z-index: 2;">✕</button>
+                                <div class="history-date">${item.date || 'Unknown Date'}</div>
+                                <div class="history-prompt" style="padding-right: 2rem;">"${item.story}"</div>
+                                <div class="history-meta">
+                                    <span class="meta-badge">${item.panels} Panels</span>
+                                    <span class="meta-badge">${item.style} Style</span>
+                                </div>
+                                <div class="history-char-list">
+                                    ${charsHtml}
+                                </div>
+                            </div>
+                        `;
+                        historyListContainer.insertAdjacentHTML('beforeend', historyHtml);
+                    });
+                } catch (e) {
+                    console.error("Failed to load history from DB", e);
+                    historyListContainer.innerHTML = `<p style="text-align:center;">Error loading history from database.</p>`;
+                }
+            };
+
+            // Initial render
+            renderHistory();
+
+            // Expose delete function to window so the inline onclick can find it
+            window.deleteHistoryItem = async (event, index) => {
+                event.stopPropagation(); // Prevent triggering the regenerate click
+                if (confirm("Are you sure you want to delete this comic from your history?")) {
+                    const user = sessionStorage.getItem('comicGenUser');
+                    if(user) {
+                        try {
+                            await fetch(`http://127.0.0.1:8000/delete-history-item`, {
+                                method: 'POST',
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ username: user, index: index })
+                            });
+                            renderHistory();
+                        } catch(e) { console.error(e); }
+                    }
+                }
+            };
+
+            // Trigger regeneration
+            window.regenerateComic = (index) => {
+                const selectedItem = window.currentLoadedHistory[index];
+                if (selectedItem) {
+                    sessionStorage.setItem('comicGenRegenerate', JSON.stringify(selectedItem));
+                    window.location.href = 'index.html';
+                }
+            };
+
+            // Expose clear all function
+            window.clearAllHistory = async () => {
+                if (confirm("WARNING: Are you sure you want to delete ALL of your comic history? This cannot be undone.")) {
+                    const user = sessionStorage.getItem('comicGenUser');
+                    if(user) {
+                        try {
+                            await fetch(`http://127.0.0.1:8000/clear-history`, {
+                                method: 'POST',
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ username: user })
+                            });
+                            renderHistory();
+                        } catch(e) { console.error(e); }
+                    }
+                }
+            };
+        });
+    </script>
+</body>
+</html>
